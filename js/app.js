@@ -116,6 +116,7 @@ $('saveWeight').addEventListener('click', () => {
   // pesarse completa la misión del día correspondiente
   if (!missionsFor(date).p) toggleMission(date, 'p');
   $('weightInput').dataset.touched = '';
+  $('weightDate').value = todayKey(); // evita guardar el siguiente pesaje en una fecha pasada
   vibrate(30);
   toast(`⚖️ ${kg.toFixed(1)} kg guardado`);
   clearAppBadge();

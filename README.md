@@ -31,6 +31,8 @@ gh run watch
 
 URL final: `https://<tu-usuario>.github.io/plan-fit/`
 
+> ⚠️ Al publicar cambios de código, sube la constante `VERSION` de `sw.js` (p. ej. `planfit-v1.0.1`). El service worker es cache-first: sin cambio de versión, los móviles seguirán viendo la versión antigua.
+
 ## Importar datos de la v1
 
 En la pestaña **Más → Datos → Importar**, selecciona el CSV exportado de la v1. Formato aceptado:
