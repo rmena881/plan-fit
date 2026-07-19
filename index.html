@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Plan Fit — seguimiento fitness gamificado de Raúl: 108 → 80 kg">
+  <title>Plan Fit</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="level-chip" id="levelChip">
+      <span class="level-num" id="levelNum">1</span>
+      <div class="xp-wrap">
+        <div class="xp-label"><span id="xpText">0 XP</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
+    </div>
+    <div class="streak-chip" id="streakChip" title="Racha actual">
+      <span class="flame">🔥</span><span id="streakNum">0</span>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HOY ============ -->
+    <section class="view active" id="view-hoy">
+      <div class="banner hidden" id="reminderBanner">⚖️ Aún no te has pesado hoy — 5 segundos y listo</div>
+
+      <div class="card weight-card">
+        <div class="card-title">Peso de hoy</div>
+        <div class="weight-row">
+          <button class="step-btn" id="wMinus">−</button>
+          <input type="number" inputmode="decimal" step="0.1" min="60" max="200" id="weightInput" class="weight-input">
+          <button class="step-btn" id="wPlus">+</button>
+        </div>
+        <div class="weight-meta">
+          <input type="date" id="weightDate" class="date-input">
+          <button class="btn-primary" id="saveWeight">Guardar peso</button>
+        </div>
+        <div class="ma7-line" id="ma7Line"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">Misiones de hoy</div>
+          <div class="day-score" id="dayScore">0/5</div>
+        </div>
+        <ul class="missions" id="missionList"></ul>
+        <div class="perfect-day hidden" id="perfectDay">💎 ¡DÍA PERFECTO!</div>
+      </div>
+
+      <div class="card next-milestone-mini" id="nextMilestoneMini"></div>
+    </section>
+
+    <!-- ============ PESO (gráfica) ============ -->
+    <section class="view" id="view-peso">
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">Evolución del peso</div>
+          <div class="range-tabs" id="rangeTabs">
+            <button data-range="30" class="range-btn">30d</button>
+            <button data-range="90" class="range-btn">90d</button>
+            <button data-range="all" class="range-btn active">Todo</button>
+          </div>
+        </div>
+        <canvas id="chart" class="chart"></canvas>
+        <div class="chart-legend">
+          <span><i class="dot dot-point"></i> peso diario</span>
+          <span><i class="dot dot-ma"></i> media 7 días</span>
+          <span><i class="dot dot-hito"></i> hitos</span>
+        </div>
+      </div>
+      <div class="card stats-grid" id="weightStats"></div>
+    </section>
+
+    <!-- ============ HITO ============ -->
+    <section class="view" id="view-hito">
+      <div id="milestoneMain"></div>
+      <div class="card">
+        <div class="card-title">Todos los hitos</div>
+        <ul class="milestone-list" id="milestoneList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ MES (heatmap) ============ -->
+    <section class="view" id="view-mes">
+      <div class="card">
+        <div class="card-title-row">
+          <button class="nav-btn" id="calPrev">◀</button>
+          <div class="card-title" id="calTitle"></div>
+          <button class="nav-btn" id="calNext">▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span>0</span>
+          <i class="cal-swatch l0"></i><i class="cal-swatch l1"></i><i class="cal-swatch l2"></i>
+          <i class="cal-swatch l3"></i><i class="cal-swatch l4"></i><i class="cal-swatch l5"></i>
+          <span>5 misiones</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÁS ============ -->
+    <section class="view" id="view-mas">
+      <div class="card">
+        <div class="card-title">Nivel y racha</div>
+        <div class="stats-grid" id="gamifyStats"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Logros</div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Datos</div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="exportCsv">⬇️ Exportar CSV</button>
+          <button class="btn-secondary" id="exportJson">⬇️ Exportar JSON</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="importBtn">⬆️ Importar (CSV v1 / JSON)</button>
+          <input type="file" id="importFile" accept=".csv,.json" hidden>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Recordatorios</div>
+        <label class="toggle-row">
+          <span>Aviso si no hay pesaje</span>
+          <input type="checkbox" id="notifToggle">
+        </label>
+        <p class="hint">Si el navegador lo permite, verás una notificación al abrir la app sin pesaje del día. El aviso dentro de la app funciona siempre.</p>
+      </div>
+      <div class="card danger-zone">
+        <button class="btn-danger" id="resetBtn">Borrar todos los datos</button>
+      </div>
+      <p class="version">Plan Fit v1.0 · 06/07/2026 → 02/08/2027</p>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="hoy"><span>🏠</span>Hoy</button>
+    <button class="tab" data-view="peso"><span>📈</span>Peso</button>
+    <button class="tab" data-view="hito"><span>🎯</span>Hito</button>
+    <button class="tab" data-view="mes"><span>📅</span>Mes</button>
+    <button class="tab" data-view="mas"><span>🏅</span>Más</button>
+  </nav>
+
+  <div id="toasts"></div>
+
+  <div id="levelup" class="levelup hidden">
+    <div class="levelup-inner">
+      <div class="levelup-burst">✨</div>
+      <div class="levelup-title">¡NIVEL <span id="levelupNum"></span>!</div>
+      <div class="levelup-sub">Sigue así, máquina 💪</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
