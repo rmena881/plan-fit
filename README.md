@@ -45,13 +45,13 @@ fecha;peso;media7;misiones
 - `fecha`: `YYYY-MM-DD` o `DD/MM/YYYY`
 - `peso`: decimales con punto o coma
 - `media7`: se ignora (se recalcula sola)
-- `misiones`: 5 bits en orden Pesaje·Entreno·Proteína·Alcohol·Fotos (opcional)
+- `misiones`: 5 bits en orden Pesaje·Entreno·Proteína·Alcohol·Kcal (opcional)
 
 También acepta el JSON completo del export. El XP y los logros se recalculan tras importar.
 
 ## Gamificación
 
-- **Misiones diarias**: Pesarme +10 · Entreno ≥20 min +20 · Proteína ~160 g +15 · Alcohol controlado +15 · Fotos de comidas +5
+- **Misiones diarias**: Pesarme +10 · Entreno ≥20 min +20 · Proteína ~160 g +15 · Alcohol controlado +15 · < 2.000 kcal día +5
 - **Racha 🔥**: se mantiene con ≥1 misión al día (regla anti-todo-o-nada, deliberada)
 - **Niveles**: 100, 250, 450, 700, 1000… XP
 - **Día perfecto** 💎 = 5/5 misiones

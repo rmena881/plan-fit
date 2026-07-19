@@ -1,6 +1,6 @@
 // ===== Plan Fit service worker — offline total, cache-first =====
 
-const VERSION = 'planfit-v1.0.0';
+const VERSION = 'planfit-v1.0.1';
 
 const PRECACHE = [
   './',

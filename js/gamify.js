@@ -7,7 +7,7 @@ export const MISSIONS = [
   { id: 'e',  icon: '💪', label: 'Entreno hecho (≥20 min)',      xp: 20 },
   { id: 'pr', icon: '🍗', label: 'Proteína ~160 g',              xp: 15 },
   { id: 'a',  icon: '🍺', label: 'Alcohol controlado (0,0 o nada)', xp: 15 },
-  { id: 'f',  icon: '📷', label: 'Fotos de comidas',             xp: 5 },
+  { id: 'f',  icon: '🍽️', label: '< 2.000 kcal día',             xp: 5 },
 ];
 
 export function missionsFor(dateKey) {
